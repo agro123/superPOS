@@ -79,6 +79,7 @@ export default function CustomersPage() {
               </span>
             ) : null}
             <Button
+              className="relative z-10"
               size="sm"
               variant="outline"
               onClick={(event) => {

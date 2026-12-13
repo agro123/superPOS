@@ -118,7 +118,7 @@ test('un empleado sin permiso ve "sin acceso" en una ruta protegida', async ({ p
   await expect(page.getByText('No tienes acceso a esta sección')).toBeVisible();
 });
 
-test('cliente con saldo → pago mixto con fiado → anular → cartera en Clientes', async ({
+test('cliente con saldo → pago mixto con fiado → anular → registrar abono en Clientes', async ({
   page,
 }) => {
   await login(page, ADMIN);
@@ -163,6 +163,14 @@ test('cliente con saldo → pago mixto con fiado → anular → cartera en Clien
 
   await page.getByRole('link', { name: 'Clientes' }).first().click();
   await page.getByText('Solo clientes con saldo pendiente').click();
-  await expect(page.getByRole('cell', { name: /Marta Lucía Ospina/ }).first()).toBeVisible();
+  const customerRow = page.getByRole('row').filter({ hasText: 'Marta Lucía Ospina' });
+  await expect(customerRow).toBeVisible();
   await expect(page.getByRole('cell', { name: /Jorge Restrepo/ })).toHaveCount(0);
+
+  await customerRow.getByRole('button', { name: 'Registrar abono' }).click();
+  const paymentDialog = page.getByRole('dialog', { name: 'Abono de Marta Lucía Ospina' });
+  await expect(paymentDialog).toBeVisible();
+  await paymentDialog.getByRole('button', { name: 'Registrar abono' }).click();
+  await expect(page.getByText('Abono registrado')).toBeVisible();
+  await expect(customerRow).toHaveCount(0);
 });
