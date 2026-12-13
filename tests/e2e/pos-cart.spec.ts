@@ -171,6 +171,6 @@ test('cliente con saldo → pago mixto con fiado → anular → registrar abono 
   const paymentDialog = page.getByRole('dialog', { name: 'Abono de Marta Lucía Ospina' });
   await expect(paymentDialog).toBeVisible();
   await paymentDialog.getByRole('button', { name: 'Registrar abono' }).click();
-  await expect(page.getByText('Abono registrado')).toBeVisible();
+  await expect(page.getByText('Abono registrado', { exact: true })).toBeVisible();
   await expect(customerRow).toHaveCount(0);
 });
